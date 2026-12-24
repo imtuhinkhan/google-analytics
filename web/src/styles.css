@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: #07090c;
+  --color-ink-900: #0a0e13;
+  --color-ink-850: #0f141b;
+  --color-ink-800: #141a22;
+  --color-ink-700: #1d2530;
+  --color-ink-600: #2a3441;
+  --color-ink-400: #64748b;
+  --color-ink-300: #94a3b8;
+  --color-ink-200: #cbd5e1;
+  --color-ink-100: #e7ecf2;
+
+  --color-signal: #3ddc97;
+  --color-signal-dim: #1f6f4d;
+  --color-amber: #f5b54a;
+  --color-coral: #ff6b6b;
+  --color-sky: #6cb6ff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-900 text-ink-100 font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 500px at 10% -10%, rgb(61 220 151 / 0.07), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgb(108 182 255 / 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(61 220 151 / 0.3);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes count-flash {
+  0% { color: var(--color-signal); }
+  100% { color: inherit; }
+}
+.pulse-ring { animation: pulse-ring 1.4s cubic-bezier(0.2, 0.6, 0.3, 1) 1; }
+.count-flash { animation: count-flash 1.2s ease-out 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .count-flash { animation: none; }
+}

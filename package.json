@@ -1,0 +1,13 @@
+{
+  "name": "ga-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Realtime GA4 dashboard: live users across every Google Analytics property you can see",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix web install",
+    "demo": "npm --prefix web run build && npm --prefix server run demo",
+    "test": "npm --prefix server test && npm --prefix web test",
+    "build": "npm --prefix web run build && npm --prefix server run build",
+    "start": "cd server && WEB_DIST=../web/dist node dist/main.js"
+  }
+}
